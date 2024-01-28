@@ -119,8 +119,7 @@ Now, if we were to subtract that fraction from `1`, like so:
 ```
 it would basically flip it over the `y` axis, and shift it up by `1`. So, now it is always greater than zero, and it is only equal to one when `x` is zero.
 
-We are half way there to our goal. We only need a `floor` function to "flatten" the parts where it's between `1` and `0` down to `0`. That floor function is the `// 1` part at the end of the operation.
+We are half way there to our goal. We only need a `floor` function or something similar to "flatten" the parts where it's between `1` and `0` down to `0`. That `floor` function is the `// 1` part at the end of the operation.
 
-
-
+And that's that! Here is a [desmos link](https://www.desmos.com/calculator/ota6ardfqi) if you want to visualize the operation.
 
