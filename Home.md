@@ -27,7 +27,7 @@ a + b
 ```
 Whatever result the `add` function would return, the operation `a + b` would return. Because it's the same thing, duh. Nothing special / interesting so far..
 
-#### 2. Logical operator and:
+#### 2. Logical operator and: TODO make text size so it wont show as header
 
 In Python:
 ```python
