@@ -14,7 +14,8 @@ Technically, integer division, <code>//</code>, is not part of the <a href="http
 </details>
 
 Let's see some concrete examples to actually understand. I will be giving some Python code and its equivalent _compiled_ Malang code, which would be an operation:
-#### 1. Adding two numbers:
+
+**1. Adding two numbers:**
 
 In Python, you can do that like so:
 ```python
@@ -27,7 +28,7 @@ a + b
 ```
 Whatever result the `add` function would return, the operation `a + b` would return. Because it's the same thing, duh. Nothing special / interesting so far..
 
-#### 2. Logical operator and: TODO make text size so it wont show as header
+**2. Logical operator and:**
 
 In Python:
 ```python
@@ -51,7 +52,7 @@ This simple multiplication operation behaves the same way the logical operator `
 | 1 / True  | 0 / False | 1 * 0           | True and False    | 0 / False |
 | 1 / True  | 1 / True  | 1 * 1           | True and True     | 1 / True  |
 
-#### 3. Logical operator not:
+**3. Logical operator not:**
 
 Again, in Python it's very straight forward:
 ```python
@@ -80,7 +81,7 @@ equals `1`, which is `True`, it also negated it.
 
 Logical `not` using math Ladies and Gentlemen.
 
-#### 4. Checking if a number is zero:
+**4. Checking if a number is zero:**
 
 Now, IMHO, it gets a bit more interesting..
 
@@ -92,8 +93,16 @@ def equal_zero(x):
 
 And an operation that would preform the same thing is:
 ```math
-(1 - \frac{(x^2)^{0.5}}{(x^2)^{0.5} + 10}) - ((1 - (((x^2)^{0.5}) / (((x^2)^{0.5}) + 10))) - (((1 - (((x^2)^{0.5}) / (((x^2)^{0.5}) + 10))) // 1) * 1))
+\left(1 - \frac{\left(x^2\right)^{0.5}}{\left(x^2\right)^{0.5} + 10} \right) 
+- 
+\left(  
+\left(1 - \frac{\left(x^2\right)^{0.5}}{\left(x^2\right)^{0.5} + 10} \right) - \left(\left(  \left(1 - \frac{\left(x^2\right)^{0.5}}{\left(x^2\right)^{0.5} + 10} \right)  // 1\right) * 1\right)
+\right)
 ```
 
 dfsdf
+
+```math
+\dfrac{a}{b}
+```
 
