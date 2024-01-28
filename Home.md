@@ -93,16 +93,10 @@ def equal_zero(x):
 
 And an operation that would preform the same thing is:
 ```math
-\left(1 - \frac{\left(x^2\right)^{0.5}}{\left(x^2\right)^{0.5} + 10} \right) 
-- 
-\left(  
-\left(1 - \frac{\left(x^2\right)^{0.5}}{\left(x^2\right)^{0.5} + 10} \right) - \left(\left(  \left(1 - \frac{\left(x^2\right)^{0.5}}{\left(x^2\right)^{0.5} + 10} \right)  // 1\right) * 1\right)
-\right)
+\left(
+1 - \frac{\left(x^2\right)^{0.5}}{\left(x^2\right)^{0.5} + 10}
+\right) // 1
 ```
 
-dfsdf
-
-```math
-\dfrac{a}{b}
-```
+This operation, believe it or not, would evaluate to `0` (`False`) for any value of `x` that is different than zero. And at zero it is equal to `1` (`True`).
 
