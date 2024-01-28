@@ -4,6 +4,8 @@
 
 That is; any program that you write in the language, becomes a mathematical operation that, when computed / evaluated, gives the expected result of the program.
 
+> Wild, huh?
+
 Further more, that operation will only be composed of / contain basic<sup>*</sup> algebraic operations, which are: `+` addition, `-` subtraction, `*` multiplication, `/` division, `^` exponentiation, and `//` euclidean division, a.k.a. integer division.
 
 <details>
@@ -11,8 +13,89 @@ Further more, that operation will only be composed of / contain basic<sup>*</sup
 Technically, integer division, <code>//</code>, is not part of the <a href="https://en.wikipedia.org/wiki/Algebraic_operation">basic algebraic operations</a>. But never the less, it's a basic operation.
 </details>
 
-***
+Let's see some concrete examples to actually understand. I will be giving some Python code and its equivalent _compiled_ Malang code, which would be an operation:
+#### 1. Adding two numbers:
 
-Let's see some concrete examples to actually understand:
-* A program that adds two numbers:
+In Python, you can do that like so:
+```python
+def add(a, b):
+    return a + b
+```
+And its equivalent, as a mathematical operation, would be the same thing:
+```math
+a + b
+```
+Whatever result the `add` function would return, the operation `a + b` would return. Because it's the same thing, duh. Nothing special / interesting so far..
+
+#### 2. Logical operator and:
+
+In Python:
+```python
+def logical_and(bool_1, bool_2):
+    return bool_1 and bool_2
+```
+Very simple.
+
+Now, since there is no logical values in math, we will instead use their numerical representations, `1` being `True` and `0` being `False`.
+
+An equivalent of the logical operator and is:
+```math
+bool_1 * bool_2
+```
+This simple multiplication operation behaves the same way the logical operator `and` does. Because if either boolean values is `0` (which is `False`), then the result would be `0` (which is also `False`). And the only time the result would be `1` (`True`), is if both boolean values are also equal to `1`.
+
+| bool_1    | bool_2    | bool_1 * bool_2 | bool_1 and bool_2 | result    |
+|-----------|-----------|-----------------|-------------------|-----------|
+| 0 / False | 0 / False | 0 * 0           | False and False   | 0 / False |
+| 0 / False | 1 / True  | 0 * 1           | False and True    | 0 / False |
+| 1 / True  | 0 / False | 1 * 0           | True and False    | 0 / False |
+| 1 / True  | 1 / True  | 1 * 1           | True and True     | 1 / True  |
+
+#### 3. Logical operator not:
+
+Again, in Python it's very straight forward:
+```python
+def logical_not(bool):
+    return not bool
+```
+
+As mentioned previously, we will be using the numerical representation of the logical values, and so, an equivalent of the logical operator `not` as a mathematical operation would be:
+
+```math
+\frac{bool -1}{-1}
+```
+Once again, this operation (which is actually composed of two operations; `-` subtraction, and `/` devision) when evaluated with any logical value would give the same result that the logical operator `not` would.
+
+If `bool` is `True`, then
+```math
+\frac{1 -1}{-1}
+```
+simply equals `0`, which is `False`, it negated it.
+
+If `bool` is `False`, then
+```math
+\frac{0 -1}{-1}
+```
+equals `1`, which is `True`, it also negated it.
+
+Logical `not` using math Ladies and Gentlemen.
+
+> Okay, but how far can you push it? Quite far..
+
+#### 4. Checking if a number is zero:
+
+Now, IMHO, it gets a bit more interesting..
+
+In Python:
+```python
+def equal_zero(x):
+    return x == 0
+```
+
+And an operation that would preform the same thing is:
+```math
+(1 - \frac{(x^2)^{0.5}}{(x^2)^{0.5} + 10}) - ((1 - (((x^2)^{0.5}) / (((x^2)^{0.5}) + 10))) - (((1 - (((x^2)^{0.5}) / (((x^2)^{0.5}) + 10))) // 1) * 1))
+```
+
+dfsdf
 
