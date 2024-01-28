@@ -94,9 +94,33 @@ def equal_zero(x):
 And an operation that would preform the same thing is:
 ```math
 \left(
-1 - \frac{\left(x^2\right)^{0.5}}{\left(x^2\right)^{0.5} + 10}
+1 - \frac{\left(x^2\right)^{0.5}}{\left(x^2\right)^{0.5} + 1}
 \right) // 1
 ```
 
 This operation, believe it or not, would evaluate to `0` (`False`) for any value of `x` that is different than zero. And at zero it is equal to `1` (`True`).
+
+But what is actually happening in that operation? Let's decompose it.
+First of all, we have this part:
+```math
+\left(x^2\right)^{0.5}
+```
+All what it does is, it squares the value of `x`, and then takes its square root, a.k.a the absolute value of `x`. So let's replace it with `|x|` so that it's clearer.
+
+Then we have this part:
+```math
+\frac{|x|}{|x| + 1}
+```
+This is the main part of the whole operation. It is simply a fraction, where the numerator is the absolute value of `x`, and the denominator is the absolute value of `x` plus one. So, it's a fraction that is always less than `1`, because the numerator is always less than the denominator. More over it is only equal to zero when `x` is zero. 
+
+Now, if we were to subtract that fraction from `1`, like so:
+```math
+1 - \frac{|x|}{|x| + 1}
+```
+it would basically flip it over the `y` axis, and shift it up by `1`. So, now it is always greater than zero, and it is only equal to one when `x` is zero.
+
+We are half way there to our goal. We only need a `floor` function to "flatten" the parts where it's between `1` and `0` down to `0`. That floor function is the `// 1` part at the end of the operation.
+
+
+
 
