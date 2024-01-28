@@ -80,8 +80,6 @@ equals `1`, which is `True`, it also negated it.
 
 Logical `not` using math Ladies and Gentlemen.
 
-> Okay, but how far can you push it? Quite far..
-
 #### 4. Checking if a number is zero:
 
 Now, IMHO, it gets a bit more interesting..
