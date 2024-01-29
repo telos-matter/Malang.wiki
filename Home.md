@@ -1,19 +1,19 @@
 # What's Malang?
 
-**Malang** is an [esoteric programming language](https://en.wikipedia.org/wiki/Esoteric_programming_language) that gets _compiled_ down to a **single** mathematical operation.
+**Malang** is an [esoteric programming language](https://en.wikipedia.org/wiki/Esoteric_programming_language) that gets _compiled_ down to, get ready for this, a **single** mathematical operation. No machine code, no assembly, no byte code, no nothing. Just a single mathematical operation.
 
 That is; any program that you write in the language, becomes a mathematical operation that, when computed / evaluated, gives the expected result of the program.
 
-> Wild, huh?
+> Wild stuff, huh?
 
-Further more, that operation will only be composed of / contain basic<sup>*</sup> algebraic operations, which are: `+` addition, `-` subtraction, `*` multiplication, `/` division, `^` exponentiation, and `//` euclidean division, a.k.a. integer division.
+Further more, that operation will only be composed of / contain basic algebraic operations<sup>*</sup>, which are: `+` addition, `-` subtraction, `*` multiplication, `/` division, `^` exponentiation, and `//` euclidean division, a.k.a. integer division.
 
 <details>
   <summary>*</summary>
 Technically, integer division, <code>//</code>, is not part of the <a href="https://en.wikipedia.org/wiki/Algebraic_operation">basic algebraic operations</a>. But never the less, it's a basic operation.
 </details>
 
-Let's see some concrete examples to actually understand. I will be giving some Python code and its equivalent _compiled_ Malang code, which would be an operation:
+What is that suppose to mean? Or how does that even work? Let's see some examples to actually understand. I will be showing you how a concept would be implemented using Python, and its equivalent _compiled_ Malang code, which would be an operation (I will not show any actual Malang code, yet, just the operation that the code would get _compiled_ to):
 
 **1. Adding two numbers:**
 
@@ -54,7 +54,7 @@ This simple multiplication operation behaves the same way the logical operator `
 
 **3. Logical operator not:**
 
-Again, in Python it's very straight forward:
+Again, in Python it's pretty straight forward:
 ```python
 def logical_not(bool):
     return not bool
@@ -65,7 +65,7 @@ As mentioned previously, we will be using the numerical representation of the lo
 ```math
 \frac{bool -1}{-1}
 ```
-Once again, this operation (which is actually composed of two operations; `-` subtraction, and `/` devision) when evaluated with any logical value would give the same result that the logical operator `not` would.
+Once again, this operation (which is composed of two operations; `-` subtraction, and `/` devision) when evaluated with any logical value would give the same result that the logical operator `not` would.
 
 If `bool` is `True`, then
 ```math
@@ -80,6 +80,8 @@ If `bool` is `False`, then
 equals `1`, which is `True`, it also negated it.
 
 Logical `not` using math Ladies and Gentlemen.
+
+> Okay, but how far can you push it? Quite far.. Kinda..
 
 **4. Checking if a number is zero:**
 
@@ -119,7 +121,89 @@ Now, if we were to subtract that fraction from `1`, like so:
 ```
 it would basically flip it over the `y` axis, and shift it up by `1`. So, now it is always greater than zero, and it is only equal to one when `x` is zero.
 
-We are half way there to our goal. We only need a `floor` function or something similar to "flatten" the parts where it's between `1` and `0` down to `0`. That `floor` function is the `// 1` part at the end of the operation.
+We are half way there to our goal. We only need a `floor` function or something similar to "flatten" the parts where it's between `1` and `0` down to zero. That `floor` function is the `// 1` part at the end of the operation.
 
-And that's that! Here is a [desmos link](https://www.desmos.com/calculator/ota6ardfqi) if you want to visualize the operation.
+And that's that! Here is a [desmos link](https://www.desmos.com/calculator/ota6ardfqi) if you want to visualize the operation / function.
+
+Now we have a way to check if a number is equal to zero. And we can use that function to check if any two numbers are equal to each other. I'll let you think about how we can do that, it's pretty simple.
+
+**5. If statements:**
+
+Last example! If statements, or at least a less powerful version..
+
+In Python, one would write:
+```python
+if condition:
+    return a
+else:
+    return b
+```
+
+In Malang, the operation that would preform that is:
+```math
+\left(condition * a\right) - \left(condition - 1\right) * b
+```
+
+A very simple operation. If `condition` is `1` (`True`), then the operation would be:
+```math
+\left(1 * a\right) - \left(1 - 1\right) * b
+```
+which is equal to `a`. Otherwise, if `condition` is `0` (`False`), then the operation would be:
+```math
+\left(0 * a\right) - \left(0 - 1\right) * b
+```
+which is equal to `b`.
+
+A key thing however, is that in Malang, there is no actual code branching. There is no "execute this section of code if the condition is true, otherwise execute this other section of code". Instead, only a single value is "returned", and both "branches" of the code are always "executed". Because it's an operation that is getting evaluated, not a program that is getting executed.
+
+# How does the code get compiled?
+
+So far, we haven't seen any actual code, just whatever the code would get _compiled_ to. So, how does the code actually look like? And how does it get _compiled_? Let's see!
+
+<details>
+  <summary>Note</summary>
+I write <i>compiled</i> as such (in <i>italic</i>), because it's not really compiled, it's more of a transpilation / interpretation / evaluation, but I will be using the word compiled for simplicity.
+</details>
+
+```malang
+# Let's start simple, and simply create a variable and then return it
+foo = 4 + 5
+ret foo
+```
+The syntax, as you will see as we see more examples, is quite simple and is a bit similar to Python's syntax.
+
+If we _compile_ that bit of code, the operation that we would get is:
+```math
+4 + 5
+```
+Pretty straight forward.. You are returning the variable `foo`, and `foo` is equal to what ever the result of `4 + 5` is.
+
+Let's see another example: 
+
+```malang
+# Let's create a variable
+foo = 42
+
+# Let's multiply it by 2
+foo = foo * 2
+
+# Let's create another variable
+bar = foo + 3
+
+# And let's return their difference
+ret bar - foo
+```
+
+If you were to _compile_ the above code, it would turn into this:
+```math
+\left(\left(42 * 2 \right) + 3\right) - \left(42 * 2\right)
+```
+The way it works, is that, the state of each variable, either its value or whatever combination of operations that constitutes it, is kept track of. And whenever an operation is preform on two variables, what actually happens is, is that that operation gets preformed on whatever the current state of those two variables is. In the above code for example, we return `bar - foo` and in the _compiled_ operation you can see that the top level operation
+is just that, `-` subtraction. And what is getting subtracted is `foo` from `bar`, and indeed on the right hand side of the operation we have `(42 * 2)`, which is the state of `foo` at that line. And on the left hand side of the operation we have `((42 * 2) + 3)`, which is the state of `bar` at that line too. And you can see that `bar` is made up from `foo`, that is because we assigned to `bar` the value `foo + 3`.
+
+And that's how the language works, the state of whatever is returned at the end is the **single** mathematical operation that encompasses within it the whole program. And since the "machine code" of Malang only consists of mathematical operations, here is the [file](TODO link to core.py) that contains the mathematical operations as [OP_CODES](https://en.wikipedia.org/wiki/Opcode) if you want to check it out, the language alone is very basic and simple, and doesn't provide much on its own. It is the [libraries](TODO link to std_libs dir) that come with it, which are, of course, also written in Malang, that make it more interesting. These libraries contain functions like the ones we saw (logical operators, checking if a number is zero, and many others..) that the user can include in their code to be able to actually do something interesting.
+
+# Language features:
+
+As stated, the language alone is very basic, and it pretty much only has a couple of features to facilitate manipulating numbers with the given 6 operations. These features are:
 
