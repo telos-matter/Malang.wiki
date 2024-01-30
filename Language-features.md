@@ -1,0 +1,1 @@
+As stated, the language by it self is very basic, and it pretty much only has a couple of features that facilitate manipulating numbers (which is the only available data type..) with the given 6 operations. So what are these features?
