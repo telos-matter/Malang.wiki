@@ -97,6 +97,6 @@ ret special_add(special_add(1, 2), 3)
 ```
 The aliases don't shadow the functions' actual name and you can still call functions with their name, even if they have aliases.
 
-One _teeny tiny, very small, not important, negligible, not useful_ detail about functions, is that there is no recursion.. Functions are defined only after their body is done (after they hit the `}`), and so, you can't call a function before it's defined, which means no recursion. The reason for this is because we can't have loops, more specifically, we can't have infinite loops (finite [for loops](TODO link to for loops) are available tho).. The reason for that is obvious I'd say, it's because the code is getting _compiled_ to an operation, how would infinite loops even look like?
+One last _teeny tiny, very small, not important, negligible, not useful_ detail about functions, is that there is no recursion.. Functions are defined only after their body is done (after they hit the `}`), and so, you can't call a function before it's defined, which means no recursion. The reason for this is because we can't have loops, more specifically, we can't have infinite loops (finite [for loops](TODO link to for loops) are available tho).. The reason for that is obvious I'd say, it's because the code is getting _compiled_ to an operation, how would infinite loops even look like?
 
 # Anonymous functions
