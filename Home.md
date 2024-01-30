@@ -26,7 +26,7 @@ And its equivalent, as a mathematical operation, would be the same thing:
 ```math
 a + b
 ```
-Whatever result the `add` function would return, the operation `a + b` would return. Because it's the same thing, duh. Nothing special / interesting so far..
+Whatever result the `add` function would return, the operation `a + b` would return. Because it's the same thing, [duh](https://www.youtube.com/watch?v=jS6kAKj8R9o&t=20s). Nothing special / interesting so far..
 
 **2. Logical operator and:**
 
@@ -43,7 +43,7 @@ An equivalent of the logical operator and is:
 ```math
 bool_1 * bool_2
 ```
-This simple multiplication operation behaves the same way the logical operator `and` does. Because if either boolean values is `0` (which is `False`), then the result would be `0` (which is also `False`). And the only time the result would be `1` (`True`), is if both boolean values are also equal to `1`.
+This simple multiplication operation behaves the same way the logical operator `and` does. Because if either boolean values is `0` (which is `False`), then the result would be `0` (`False`). And the only time the result would be `1` (`True`), is if both boolean values are also equal to `1`.
 
 | bool_1    | bool_2    | bool_1 * bool_2 | bool_1 and bool_2 | result    |
 |-----------|-----------|-----------------|-------------------|-----------|
@@ -123,15 +123,15 @@ it would basically flip it over the `y` axis, and shift it up by `1`. So, now it
 
 We are half way there to our goal. We only need a `floor` function or something similar to "flatten" the parts where it's between `1` and `0` down to zero. That `floor` function is the `// 1` part at the end of the operation.
 
-And that's that! Here is a [desmos link](https://www.desmos.com/calculator/ota6ardfqi) if you want to visualize the operation / function.
+And that's that! That simple function, more or less, allows us to check if a number is equal to zero. Here is a [desmos link](https://www.desmos.com/calculator/ipdgdsgno9) if you want to visualize the operation / function.
 
-Now we have a way to check if a number is equal to zero. And we can use that function to check if any two numbers are equal to each other. I'll let you think about how we can do that, it's pretty simple.
+Now since we have a way to check if a number is equal to zero, we can use that function to build another function that check if any two numbers are equal to each other. I'll let you figure out how that could be done, it's pretty simple.
 
 **5. If statements:**
 
 Last example! If statements, or at least a less powerful version..
 
-In Python, one would write:
+In Python, one could write:
 ```python
 if condition:
     return a
@@ -201,9 +201,8 @@ If you were to _compile_ the above code, it would turn into this:
 The way it works, is that, the state of each variable, either its value or whatever combination of operations that constitutes it, is kept track of. And whenever an operation is preform on two variables, what actually happens is, is that that operation gets preformed on whatever the current state of those two variables is. In the above code for example, we return `bar - foo` and in the _compiled_ operation you can see that the top level operation
 is just that, `-` subtraction. And what is getting subtracted is `foo` from `bar`, and indeed on the right hand side of the operation we have `(42 * 2)`, which is the state of `foo` at that line. And on the left hand side of the operation we have `((42 * 2) + 3)`, which is the state of `bar` at that line too. And you can see that `bar` is made up from `foo`, that is because we assigned to `bar` the value `foo + 3`.
 
-And that's how the language works, the state of whatever is returned at the end is the **single** mathematical operation that encompasses within it the whole program. And since the "machine code" of Malang only consists of mathematical operations, here is the [file](TODO link to core.py) that contains the mathematical operations as [OP_CODES](https://en.wikipedia.org/wiki/Opcode) if you want to check it out, the language alone is very basic and simple, and doesn't provide much on its own. It is the [libraries](TODO link to std_libs dir) that come with it, which are, of course, also written in Malang, that make it more interesting. These libraries contain functions like the ones we saw (logical operators, checking if a number is zero, and many others..) that the user can include in their code to be able to actually do something interesting.
+And that's how the language works, the state of whatever is returned at the end is the **single** mathematical operation that encompasses within it the whole program.
 
-# Language features:
+And since the "machine code" of Malang only consists of mathematical operations, here is the [file](TODO link to core.py) that contains the mathematical operations as [OP_CODES](https://en.wikipedia.org/wiki/Opcode) if you want to check it out, the language alone is very basic and simple, and doesn't provide much on its own. It is the [libraries](TODO link to libs page) that come with it, which are, of course, also written in Malang, that make it more interesting. These libraries contain functions like the ones we saw (logical operators, checking if a number is zero, and many others..) that the user can include in their code to be able to actually do something interesting .
 
-As stated, the language alone is very basic, and it pretty much only has a couple of features to facilitate manipulating numbers with the given 6 operations. These features are:
-
+And by the way, there is even a [string](TODO link to string lib doc) library.
