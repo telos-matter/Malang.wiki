@@ -65,7 +65,7 @@ def function_with_2_params (param_1, param_2) {
     # some code ...
 }
 ``` 
-We use `$` for unary aliases (for functions with 1 parameter) and `@` for binary aliases (functions with 2 parameters). The alias can contain special characters and pretty much anything, and is only terminated by a space.
+We use `$` for unary aliases (for functions with 1 parameter) and `@` for binary aliases (functions with 2 parameters). An alias can contain special characters and pretty much anything that you want, they are only terminated by a space.
 
 These aliases are useful to make the code more readable, for example:
 ```malang
@@ -82,7 +82,7 @@ ret $! FALSE
 ```
 In this example, the unary alias `$!` will call the function `not` with the value on its right. And that is the case for all unary aliases, they call their function with whatever immediate value to their right.
 
-As for binary aliases (`@`), they calls their function with whatever is on their left as the first parameter, and the value immediately to their right, for example:
+As for binary aliases (`@`), they calls their function with whatever is on their left as the first parameter, and the value immediately to their right as the second parameter, for example:
 ```malang
 @+
 def special_add (v1, v2) {
@@ -96,5 +96,7 @@ The above is the same thing as:
 ret special_add(special_add(1, 2), 3)
 ```
 The aliases don't shadow the functions' actual name and you can still call functions with their name, even if they have aliases.
+
+One _teeny tiny, very small, not important, negligible, not useful_ detail about functions, is that there is no recursion.. Functions are defined only after their body is done (after they hit the `}`), and so, you can't call a function before it's defined, which means no recursion. The reason for this is because we can't have loops, more specifically, we can't have infinite loops (finite [for loops](TODO link to for loops) are available tho).. The reason for that is obvious I'd say, it's because the code is getting _compiled_ to an operation, how would infinite loops even look like?
 
 # Anonymous functions
