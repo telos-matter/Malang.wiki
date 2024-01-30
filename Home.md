@@ -207,4 +207,4 @@ And since the "machine code" of Malang only consists of mathematical operations,
 
 And by the way, there is even a [string](TODO link to string lib doc) library.
 
-Goto [next page](Language-features)
+`Goto` [next page](Language-features).
