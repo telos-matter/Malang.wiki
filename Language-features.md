@@ -119,6 +119,7 @@ The aliases don't shadow the functions' actual name and you can still call funct
 One last _teeny tiny, very small, not important, negligible, not useful_ detail about functions, is that there is no recursion.. Functions are defined only after their body is done (after they hit the `}`), and so, you can't call a function before it's defined, which means no recursion. But why not, tho? [Here](TODO link to final section discussing how that I want it to be numbers that does everything not a compiler).
 
 nn start with scope, special vars, then functions, then for loops
+also mention CST vars are to be treated as such
 
 # For loops
 
