@@ -24,6 +24,25 @@ would get _compiled_ to:
 ```
 As you can see, because I'm not returning anything, `res` is automatically returned.
 
+And as mentioned this variable exist and is initialized to `0` for every new scope, you can define a section of code or a scope using `{}`, like so:
+
+```malang
+res = 5
+
+{
+    res = 10 # Not the same as the one above
+}
+```
+That code will return `5` and not `10`. Scopes also return their `res` value if nothing is retuned, so we can assign their result to a variable, for example:
+```malang
+foo = {
+    ret 1 + 5
+}
+ret foo
+```
+will evaluate to `6` at the end.
+
+
 Okay with that out of the way let's see the actual features!
 
 # Functions
@@ -97,6 +116,10 @@ ret special_add(special_add(1, 2), 3)
 ```
 The aliases don't shadow the functions' actual name and you can still call functions with their name, even if they have aliases.
 
-One last _teeny tiny, very small, not important, negligible, not useful_ detail about functions, is that there is no recursion.. Functions are defined only after their body is done (after they hit the `}`), and so, you can't call a function before it's defined, which means no recursion. The reason for this is because we can't have loops, more specifically, we can't have infinite loops (finite [for loops](TODO link to for loops) are available tho).. The reason for that is obvious I'd say, it's because the code is getting _compiled_ to an operation, how would infinite loops even look like?
+One last _teeny tiny, very small, not important, negligible, not useful_ detail about functions, is that there is no recursion.. Functions are defined only after their body is done (after they hit the `}`), and so, you can't call a function before it's defined, which means no recursion. But why not, tho? [Here](TODO link to final section discussing how that I want it to be numbers that does everything not a compiler).
 
-# Anonymous functions
+nn start with scope, special vars, then functions, then for loops
+
+# For loops
+
+
