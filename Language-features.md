@@ -120,6 +120,7 @@ One last _teeny tiny, very small, not important, negligible, not useful_ detail 
 
 nn start with scope, special vars, then functions, then for loops
 also mention CST vars are to be treated as such
+main "function"
 
 # For loops
 
