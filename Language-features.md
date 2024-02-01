@@ -161,7 +161,9 @@ If the `main` function defines parameters, those parameters are expected to be p
 ## Recursion
 One last _teeny tiny, very small, not important, negligible, not useful detail_ about functions, is that there is no recursion.. Functions are defined only after their body is terminated (after they hit the `}`), and so, you can't call a function before it's defined, which means no recursion.
 
-But why not, tho? [Here](TODO link to final section discussing how that I want it to be numbers that does everything not a compiler).
+> But why not, tho?
+
+I talk about that [here](TODO link to final section discussing how that I want it to be numbers that does everything not a compiler).
 
 # Chars
 > Thought you said only numbers?
@@ -178,8 +180,9 @@ ret 97 # ASCII code for the char `a`
 ```
 
 # Strings
-I go into more details about strings [here](Libraries#the-string-library-str), but basically they are also just syntactic sugaring for numbers, you can define strings using `"`, like so:
+I go into more details about strings [here](Libraries#the-string-library-str), but basically they are also just syntactic sugaring for numbers.
 
+You can define strings using `"`, like so:
 ```malang
 str = "This is a \"string\". lol"
 ```
