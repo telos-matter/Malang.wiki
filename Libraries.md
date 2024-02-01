@@ -15,7 +15,7 @@ It also contains the constants `TRUE` and `FALSE`, each equal to `1` and `0` res
 
 [include math](TODO link to file)
 
-This is the math library, contains the **important** mathematical constants as well some basic functions, like `%` [modulo](https://en.wikipedia.org/wiki/Modulo), floor, ceil, round, and others..
+This is the math library, it contains the **important** mathematical constants as well some basic functions, like `%` [modulo](https://en.wikipedia.org/wiki/Modulo), floor, ceil, round, and others..
 
 It also contains some math functions, like sin, cos, exp and others... But ATM  one very important one which is the `log` is not yet implemented (along side some other functions). Im open to suggestions as to how to do so (the implementation should be able to handle arbitrary big numbers).
 
@@ -39,4 +39,19 @@ A library that has a single function, one that asserts that a condition is `TRUE
 
 And finally, the best for last, the string library. This library contains functions that allow for manipulation of Strings!
 > But you said the only available data type is number
-Yes, but what are Strings but a series of small numbers (chars or bytes), we only need a way to gather those small numbers in one.
+
+Yes, but what are Strings but a series of small numbers (chars or bytes)? We only need a way to gather those small numbers in one a single number.
+
+That is achieved by shifting the number that holds the string by `8` bits, or `2^8`, or `256` to the left, for each new char that we want to add, and then adding the new [ASCII](https://en.wikipedia.org/wiki/ASCII) char's value.
+
+And that is basically how Strings exist in the language. I went into more detail about that in the library file it self, you can read more about it [there](TODO link to file).
+
+> But this also means that the output is still just a Number?
+
+Yes, and for example:
+```malang
+include str
+
+print("Hello, World!")
+```
+this program would return `1468369091346906859060166438166794`. That big number is the the 13 characters of the string `Hello, World!` where each character is shifted to the left by `258`. Returning it just as number is not as amusing, and so the `-i` or `--interpret` flag can be specified to [malang.py](TODO link to file) for it to try and interpret the result as a String.
