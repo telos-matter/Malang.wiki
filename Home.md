@@ -205,6 +205,8 @@ And that's how the language works, the state of whatever is returned at the end 
 
 And since the "machine code" of Malang only consists of mathematical operations, here is the [file](TODO link to core.py) that contains the mathematical operations as [op_codes](https://en.wikipedia.org/wiki/Opcode) if you want to check it out, the language alone is very basic and simple, and doesn't provide much on its own. It is the [libraries](Libraries) that come with it, which are, of course, also written in Malang, that make it more interesting. These libraries contain functions like the ones we saw (logical operators, checking if a number is zero, and many others..) that the user can include in their code to be able to actually do something interesting .
 
-And by the way, there is even a [string](Libraries#the-string-library-str) library.
+And by the way, there is even a [string library](Libraries#the-string-library-str).
+
+***
 
 `Goto` [next page](Language-features).
