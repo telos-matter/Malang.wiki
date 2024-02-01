@@ -153,12 +153,12 @@ ret special_add(special_add(1, 2), 3)
 ```
 The aliases don't shadow the functions' actual name and you can still call functions with their name, even if they have aliases.
 
-# Main function
+## Main function
 If a function called `main` is encountered in the main scope, it gets unwrapped (its body gets put in the main scope) and thus executed immediately and only once, and is never defined (meaning you can't call it).
 
 If the `main` function defines parameters, those parameters are expected to be provided by the user in the command line when running the file.
 
-# Recursion
+## Recursion
 One last _teeny tiny, very small, not important, negligible, not useful detail_ about functions, is that there is no recursion.. Functions are defined only after their body is terminated (after they hit the `}`), and so, you can't call a function before it's defined, which means no recursion.
 
 But why not, tho? [Here](TODO link to final section discussing how that I want it to be numbers that does everything not a compiler).
