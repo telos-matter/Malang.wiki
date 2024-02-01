@@ -4,7 +4,7 @@
 
 That is; any program that you write in the language, becomes a mathematical operation that, when computed / evaluated, gives the expected result of the program.
 
-> Wild stuff, huh?
+Wild stuff, huh?
 
 Further more, that operation will only be composed of / contain basic algebraic operations<sup>*</sup>, which are: `+` addition, `-` subtraction, `*` multiplication, `/` division, `^` exponentiation, and `//` euclidean division, a.k.a. integer division.
 
@@ -81,7 +81,9 @@ equals `1`, which is `True`, it also negated it.
 
 Logical `not` using math Ladies and Gentlemen.
 
-> Okay, but how far can you push it? Quite far.. Kinda..
+> Okay, but how far can you push it?
+
+Quite far.. Kinda..
 
 **4. Checking if a number is zero:**
 
@@ -205,7 +207,7 @@ And that's how the language works, the state of whatever is returned at the end 
 
 And since the "machine code" of Malang only consists of mathematical operations, here is the [file](TODO link to core.py) that contains the mathematical operations as [op_codes](https://en.wikipedia.org/wiki/Opcode) if you want to check it out, the language alone is very basic and simple, and doesn't provide much on its own. It is the [libraries](Libraries) that come with it, which are, of course, also written in Malang, that make it more interesting. These libraries contain functions like the ones we saw (logical operators, checking if a number is zero, and many others..) that the user can include in their code to be able to actually do something interesting .
 
-And by the way, there is even a [string library](Libraries#the-string-library-str).
+PS: There is even a [string library](Libraries#the-string-library-str).
 
 ***
 
