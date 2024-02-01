@@ -1,51 +1,85 @@
-As stated before, the language by it self is very basic, and it pretty much only has a couple of features that facilitate manipulating numbers (which is the only available data type..) with the given 6 operations. So what are these features? Before I explain them I need to first explain a ~feature~ mechanic that is present in the language:
+As stated before, the language by it self is very basic, and it pretty much only has a couple of features that facilitate manipulating numbers (which is the only available data type..) with the given 6 operations.
 
-# Return variable
-The language, as you will soon see, supports functions, and since we can't have something like `null` or `None` in the language, because once again the only data type that can exist is number, and to ensure that functions always return something; an implicit special variable called `res` (stands for ~rizz~ **res**ult) always exist in every new [scope](https://en.wikipedia.org/wiki/Scope_(computer_science)), and is initialized to `0`. And if no value is returned by the end, the `res` variable of that scope is instead returned.
+So what are these features and mechanics that the languages has?
 
-For example, this section of empty code in the main scope:
+# Scopes and variables
+[Scopes](https://en.wikipedia.org/wiki/Scope_(computer_science)) in the language are created when a function is called, or by defining one like so:
 ```malang
-# This empty script is valid code, because
-# the variable res is always there
-# and is returned if nothing is returned.
-```
-would work and the operation that it will _compile_ to is:
-```math
-0 + 0
-```
-Or for example this code, again in the main scope:
-```malang
-foo = res + 2 # I can even reference res before explicitly assigning a value to it, because it implicitly exist with an initial value of 0
-res = res + 3
-```
-would get _compiled_ to:
-```math
-0 + 3
-```
-As you can see, because I'm not returning anything, `res` is automatically returned.
+# Main scope
 
-And as mentioned this variable exist and is initialized to `0` for every new scope, you can define a section of code or a scope using `{}`, like so:
+{ # New scope starts here
+    # Anything can go here
+} # And it ends here
 
+# And back to the main scope
+```
+Each scope has its own variables, and can reference variables from the parent scopes, as long as they are not shadowed by one a variable that the scope it self has. This means that variable references are resolved recursively, i.e. it first checks it self, then it's parent's scope then that parent scope's parent scope and so on..
+
+For example:
 ```malang
-res = 5
+foo = 5
 
 {
-    res = 10 # Not the same as the one above
+    bar = foo + 2 # This foo references the variable from the main scope
+    foo = 5 # Now this is a new variable called foo in this scope. And the foo from the main scope is shadowed
+    bar = bar - foo # This foo references to the variable we just created. And not foo from the parent scope
 }
+
+ret bar # ERROR: we can't return bar, because bar is unknown here.
 ```
-That code will return `5` and not `10`. Scopes also return their `res` value if nothing is retuned, so we can assign their result to a variable, for example:
+
+Variables can have the same name as already existing functions. No problem with that.
+
+UPPER_CASE variables should be treated as constants. Just like in Python, you can change them, but don't.
+
+# Special variables
+## Special variable: res
+Since there cannot be anything like `null` or `None` in the language, each function call or scope must return something (user defined scopes also return something, and so they can be used to assign a value to a variable). To ensure that, a special variable called `res` (stands for ~rizz~ **res**ult) is implicitly created and initialized to `0` at the start of each new scope (a new call to a function is a new scope of course). And if no value is returned from the scope by the end, either by using the `ret` (**ret**urn) keyword to return a value or a variable, or if it's used but the value to be returned is omitted, the `res` variable is returned instead.
+
+## Special variable: ext_res
+Another special variable that also implicitly exists is `ext_res` (stands for ~extra rizz~ **ext**ernal **res**ult). This special variable however exist in all scopes but the main one. This variable references the parent scope's `res` variable.
+
+That is because the parent scope's `res` variable is always shadowed by the scope's own `res` variable, and so without `ext_res`, there is no way of reference it.
+
+Be careful tho, if you create a variable called `ext_res` it will shadow it.
+
+Small example:
 ```malang
-foo = {
-    ret 1 + 5
+res = 5 # I assign the value 5 to the already existing res variable of the main scope
+
+res = { # A then re-assign the result of this scope to it.
+
+    # some code ...
+
+    ret ext_res + 10 # At the end I return what ever the parent res is + 10. In this case it's 5 + 10.
 }
-ret foo
 ```
-will evaluate to `6` at the end.
 
+# Keyword: ext
+The `ext` keyword (stands for **ext**ernal) can, only, be used to assign values to variables from the parents scopes. For example:
+```malang
+foo = 5
 
-Okay with that out of the way let's see the actual features!
+{
+    ext foo = 10 # The variable foo of the main scope now has 10
+}
+
+ret foo # foo == 10
+```
+
+It can also be used with `res` to modify the return value of the parent scope. But not with `ext_res`.
+```malang
+{
+    ext res = 20
+}
+
+# The program will return 20
+```
+
 
 # Functions
+
+
 One can define functions as such:
 ```malang
 def func_name (param_1, param_2, param_3) {
