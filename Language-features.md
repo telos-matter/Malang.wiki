@@ -13,7 +13,7 @@ So what are these features and mechanics that the languages has?
 
 # And back to the main scope
 ```
-Each scope has its own variables, and can reference variables from the parent scopes, as long as they are not shadowed by one a variable that the scope it self has. This means that variable references are resolved recursively, i.e. it first checks it self, then it's parent's scope then that parent scope's parent scope and so on..
+Each scope has its own variables, and you can reference variables from the parent scopes, as long as they are not shadowed by a variable that the scope it self has. This means that variable references are resolved recursively, i.e. it first checks it self, then it's parent's scope then that parent scope's parent scope and so on..
 
 For example:
 ```malang
@@ -30,11 +30,13 @@ ret bar # ERROR: we can't return bar, because bar is unknown here.
 
 Variables can have the same name as already existing functions. No problem with that.
 
-UPPER_CASE variables should be treated as constants. Just like in Python, you can change them, but don't.
+UPPER_CASE variables should be treated as constants. And just like in Python, you can change them, but don't.
+
+Another thing (not directly related to variables or scopes, but oh well): each instruction spans one line, but you can define multiple instructions in one line by terminating each on of them with `;`. In similar fashion to JavaScript.
 
 # Special variables
 ## Special variable: res
-Since there cannot be anything like `null` or `None` in the language, each function call or scope must return something (user defined scopes also return something, and so they can be used to assign a value to a variable). To ensure that, a special variable called `res` (stands for ~rizz~ **res**ult) is implicitly created and initialized to `0` at the start of each new scope (a new call to a function is a new scope of course). And if no value is returned from the scope by the end, either by using the `ret` (**ret**urn) keyword to return a value or a variable, or if it's used but the value to be returned is omitted, the `res` variable is returned instead.
+Since there cannot be anything like `null` or `None` in the language, each function call or scope must return a number (user defined scopes also return a value, and so they can be used to assign a value to a variable). To ensure that, a special variable called `res` (stands for ~rizz~ **res**ult) is implicitly created and initialized to `0` at the start of each new scope (a new call to a function is a new scope of course). And if no value is returned from the scope by the end, either by using the `ret` (**ret**urn) keyword to return a value or a variable, or if it's used but the value to be returned is omitted, the `res` variable is returned instead.
 
 ## Special variable: ext_res
 Another special variable that also implicitly exists is `ext_res` (stands for ~extra rizz~ **ext**ernal **res**ult). This special variable however exist in all scopes but the main one. This variable references the parent scope's `res` variable.
@@ -56,7 +58,9 @@ res = { # A then re-assign the result of this scope to it.
 ```
 
 # Keyword: ext
-The `ext` keyword (stands for **ext**ernal) can, only, be used to assign values to variables from the parents scopes. For example:
+The `ext` keyword (stands for **ext**ernal) can, only, be used to assign values to variables from the parents scopes.
+
+For example:
 ```malang
 foo = 5
 
@@ -70,32 +74,30 @@ ret foo # foo == 10
 It can also be used with `res` to modify the return value of the parent scope. But not with `ext_res`.
 ```malang
 {
-    ext res = 20
+    ext res = 3.14
 }
 
-# The program will return 20
+# The program will return 3.14
 ```
-
 
 # Functions
-
-
-One can define functions as such:
+## Basics
+Functions are defined by using the `def` keyword like so:
 ```malang
 def func_name (param_1, param_2, param_3) {
-    # some code ...
+    # Any code..
+    # You can even defined functions inside of functions.
 }
 ```
-and call them as such:
+and they can be called like so:
 ```malang
 res = func_name(10, res, 20)
 ```
-Each instruction spans one line, but you can define multiple instructions in one line by terminating them with `;`. In similar fashion to JavaScript.
 
-You can define functions inside of functions. And functions overloading is supported too:
+Functions overloading is supported too:
 ```malang
 def func () {
-    ret # If we specify nothing to return, or if the return statement is omitted, res is returned
+    ret -5
 }
 
 def func (param) {
@@ -105,6 +107,7 @@ def func (param) {
 ret func(10) # This will know to call the second function. And the result of the compiled operation will be 12
 ```
 
+## Aliases
 A quality of life feature with function is that you can define aliases to call functions with instead of their name. However, only functions with 1 parameter or 2 parameters can have aliases. For example:
 
 ```malang
@@ -118,7 +121,7 @@ def function_with_2_params (param_1, param_2) {
     # some code ...
 }
 ``` 
-We use `$` for unary aliases (for functions with 1 parameter) and `@` for binary aliases (functions with 2 parameters). An alias can contain special characters and pretty much anything that you want, they are only terminated by a space.
+We use `$` for unary aliases (for functions with 1 parameter) and `@` for binary aliases (for functions with 2 parameters). An alias can contain special characters, keywords even, and pretty much anything that you want, they are only terminated by a space.
 
 These aliases are useful to make the code more readable, for example:
 ```malang
@@ -150,18 +153,44 @@ ret special_add(special_add(1, 2), 3)
 ```
 The aliases don't shadow the functions' actual name and you can still call functions with their name, even if they have aliases.
 
-One last _teeny tiny, very small, not important, negligible, not useful_ detail about functions, is that there is no recursion.. Functions are defined only after their body is done (after they hit the `}`), and so, you can't call a function before it's defined, which means no recursion. But why not, tho? [Here](TODO link to final section discussing how that I want it to be numbers that does everything not a compiler).
+# Main function
+If a function called `main` is encountered in the main scope, it gets unwrapped (its body gets put in the main scope) and thus executed immediately and only once, and is never defined (meaning you can't call it).
 
-nn start with scope, special vars, then functions, then for loops
-also mention CST vars are to be treated as such
-main "function"
+If the `main` function defines parameters, those parameters are expected to be provided by the user in the command line when running the file.
+
+# Recursion
+One last _teeny tiny, very small, not important, negligible, not useful detail_ about functions, is that there is no recursion.. Functions are defined only after their body is terminated (after they hit the `}`), and so, you can't call a function before it's defined, which means no recursion.
+
+But why not, tho? [Here](TODO link to final section discussing how that I want it to be numbers that does everything not a compiler).
 
 # Chars
+> Thought you said only numbers?
+
+Well yes, only numbers. Any char that is written is just [syntactic sugaring](https://en.wikipedia.org/wiki/Syntactic_sugar) for its [ASCII value](https://en.wikipedia.org/wiki/ASCII).
+
+For example:
+```malang
+ret 'a'
+```
+is the exact same as
+```malang
+ret 97 # ASCII code for the char `a`
+```
 
 # Strings
+I go into more details about strings [here](Libraries#the-string-library-str), but basically they are also just syntactic sugaring for numbers, you can define strings using `"`, like so:
+
+```malang
+str = "This is a \"string\". lol"
+```
 
 # For loops
 
+
 # Include
 
+***
 
+`Goto` [previous page](Home).
+
+`Goto` [next page](Libraries).
