@@ -21,7 +21,7 @@ foo = 5
 
 {
     bar = foo + 2 # This foo references the variable from the main scope
-    foo = 5 # Now this is a new variable called foo in this scope. And the foo from the main scope is shadowed
+    foo = 10 # Now this is a new variable called foo in this scope. And the foo from the main scope is shadowed
     bar = bar - foo # This foo references to the variable we just created. And not foo from the parent scope
 }
 
