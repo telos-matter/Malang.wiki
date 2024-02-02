@@ -230,7 +230,7 @@ for (100) {
 ```
 and the starting index as well as the step will default to 1.
 
-You can also only specify the end index and the variable like so:
+You can also only specify the end index, and the variable like so:
 ```malang
 for (i: 10) {
     res = res + i
