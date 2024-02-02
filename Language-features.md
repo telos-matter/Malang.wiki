@@ -141,8 +141,9 @@ In this example, the unary alias `$!` will call the function `not` with the valu
 As for binary aliases (`@`), they calls their function with whatever is on their left as the first parameter, and the value immediately to their right as the second parameter, for example:
 ```malang
 @+
-def special_add (v1, v2) {
-    ret v1 + v2 - 5
+def special_add (a, b) {
+    # A special add example
+    ret a + b - 5
 }
 
 ret 1 @+ 2 @+ 3
