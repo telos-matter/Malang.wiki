@@ -13,7 +13,7 @@ So what are these features and mechanics that the languages has?
 
 # And back to the main scope
 ```
-Each scope has its own variables, and you can reference variables from the parent scopes, as long as they are not shadowed by a variable that the scope it self has. This means that variable references are resolved recursively, i.e. it first checks it self, then it's parent's scope then that parent scope's parent scope and so on..
+Each scope has its own variables, and you can reference variables from the parent scopes, as long as they are not shadowed by a variable that the scope it self has. This means that variable references are resolved recursively, i.e. it first checks itself, then its parent's scope then that parent scope's parent scope and so on..
 
 For example:
 ```malang
