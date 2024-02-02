@@ -202,7 +202,7 @@ If you were to _compile_ the above code, it would turn into this:
 ```math
 \left(\left(42 * 2 \right) + 3\right) - \left(42 * 2\right)
 ```
-The way it works, is that, the state of each variable, either its value or whatever combination of operations that constitutes it, is kept track of. And whenever an operation is preform on two variables, what actually happens is, is that that operation gets preformed on whatever the current state of those two variables is. In the above code for example, we return `bar - foo` and in the _compiled_ operation you can see that the top level operation
+The way it works, is that, the state of each variable, either its value or whatever combination of operations that constitutes it, is kept track of. And whenever an operation is preformed on two variables, what actually happens is, is that that operation gets preformed on whatever the current state of those two variables is. In the above code for example, we return `bar - foo` and in the _compiled_ operation you can see that the top level operation
 is just that, `-` subtraction. And what is getting subtracted is `foo` from `bar`, and indeed on the right hand side of the operation we have `(42 * 2)`, which is the state of `foo` at that line. And on the left hand side of the operation we have `((42 * 2) + 3)`, which is the state of `bar` at that line too. And you can see that `bar` is made up from `foo`, that is because we assigned to `bar` the value `foo + 3`.
 
 And that's how the language works, the state of whatever is returned at the end is the **single** mathematical operation that encompasses within it the whole program.
