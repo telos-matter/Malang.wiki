@@ -79,7 +79,7 @@ If `bool` is `False`, then
 ```
 equals `1`, which is `True`, it also negated it.
 
-Logical `not` using math Ladies and Gentlemen.
+Logical `not` using math, Ladies and Gentlemen.
 
 > Okay, but how far can you push it?
 
