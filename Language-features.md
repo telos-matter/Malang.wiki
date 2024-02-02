@@ -173,7 +173,7 @@ One last _teeny tiny, very small, not important, negligible, not useful detail_ 
 
 > But why not, tho?
 
-I talk about that [here](TODO link to final section discussing how that I want it to be numbers that does everything not a compiler).
+I talk about that [here](https://github.com/telos-matter/Malang?tab=readme-ov-file#why). But basically, I want it to be numbers and operations that do everything and not the _compiler_.
 
 # Chars
 > Thought you said only numbers?
@@ -205,7 +205,7 @@ The syntax to include is like so:
 include file_1, file_2.mlg, file_3 # The file extension is automatically added if the file was not found
 ```
 
-When trying to include a file, the [runner](TODO link to runner.py) tries to locate that file, first relative to where the main file is, if it failed, it looks for it in the [lib dir](TODO link to dir).
+When trying to include a file, the [runner](https://github.com/telos-matter/Malang/blob/version-3-pre-release/runner.py) tries to locate that file, first relative to where the main file is, if it failed, it looks for it in the [lib dir](https://github.com/telos-matter/Malang/tree/version-3-pre-release/libs).
 
 The file extension is `.mlg` but it's not required that you add it when including a file, as that it will try to look for both; the file you provided, and a version of it that has `.mlg` at the end if it doesn't have it.
 
