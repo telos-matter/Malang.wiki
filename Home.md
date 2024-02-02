@@ -39,7 +39,7 @@ Very simple.
 
 Now, since there is no logical values in math, we will instead use their numerical representations, `1` being `True` and `0` being `False`.
 
-An equivalent of the logical operator and is:
+An equivalent of the logical operator `and` is:
 ```math
 bool_1 * bool_2
 ```
