@@ -1,6 +1,6 @@
 # What's Malang?
 
-**Malango** is an [esoteric programming language](https://en.wikipedia.org/wiki/Esoteric_programming_language) that gets _compiled_ down to, get ready for this, a **single** mathematical operation. No machine code, no assembly, no byte code, no nothing. Just a single mathematical operation.
+**Malang** is an [esoteric programming language](https://en.wikipedia.org/wiki/Esoteric_programming_language) that gets _compiled_ down to, get ready for this, a **single** mathematical operation. No machine code, no assembly, no byte code, no nothing. Just a single mathematical operation.
 
 That is; any program that you write in the language, becomes a mathematical operation that, when computed / evaluated, gives the expected result of the program.
 
