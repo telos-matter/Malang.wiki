@@ -290,7 +290,7 @@ and I feel that that takes a bit from the language. **However**, this mechanic i
 
 <details>
   <summary>*</summary>
-  <p>I 𝐝𝐨 in fact use this mechanic in a couple of places, 𝐛𝐮𝐭 𝐨𝐧𝐥𝐲 for speed purposes (instead of executing the whole thing, only execute some part of it), 𝐚𝐧𝐝 𝐨𝐧𝐥𝐲 𝐢𝐟 I came up with a version of it that produces the same exact result without using it. But it's generally slower, so I use the other one.</p>
+  <p>I <b>do</b> in fact use this mechanic in a couple of places, <b>but only</b> for speed purposes (instead of executing the whole thing, only execute some part of it), <b>and only if</b> I came up with a version of it that produces the same exact result without using it. But it's generally slower, so I use the other one.</p>
 </details>
 
 # Notes to keep in mind
