@@ -228,7 +228,7 @@ Some examples are available [here](https://github.com/telos-matter/Malang/tree/v
 ```console
 $ python3 malang.py -i examples/fizzBuzz 15
 ```
-If you want to know how the above code works, you can read more about it in the section about the [string library](Libraries#the-string-library-str)
+If you want to know how the above code works, you can read more about it in the section about the [string library](Libraries#the-string-library-str).
 
 ***
 
