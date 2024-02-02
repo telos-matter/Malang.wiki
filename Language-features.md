@@ -86,7 +86,7 @@ Functions are defined by using the `def` keyword like so:
 ```malang
 def func_name (param_1, param_2, param_3) {
     # Any code..
-    # You can even defined functions inside of functions.
+    # You can even define functions inside of functions.
 }
 ```
 and they can be called like so:
