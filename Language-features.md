@@ -153,6 +153,16 @@ ret special_add(special_add(1, 2), 3)
 ```
 The aliases don't shadow the functions' actual name and you can still call functions with their name, even if they have aliases.
 
+Aliases however can only be used with values, and cannot be used to simply call functions;
+```malang
+$1
+def foo (param) {}
+
+foo(res) # This is okay
+
+$1 res   # This will not work
+```
+
 ## Main function
 If a function called `main` is encountered in the main scope, it gets unwrapped (its body gets put in the main scope) and thus executed immediately and only once, and is never defined (meaning you can't call it).
 
