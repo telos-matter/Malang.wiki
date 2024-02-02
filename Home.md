@@ -222,6 +222,12 @@ to see all the possible features, and so I will not go into details here, but to
 $ python3 malang.py name_of_file_to_run
 ```
 
+Some examples are available [here] (TODO link to example dir), and you can run them like so:
+```console
+$ python3 malang.py -i examples/fizzBuzz 15
+```
+If you want to know how the above code works, you can read more about it in the section about the [string library](Libraries#the-string-library-str)
+
 ***
 
 `Goto` [next page](Language-features).
