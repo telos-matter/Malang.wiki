@@ -150,7 +150,9 @@ A very simple operation. If `condition` is `1` (`True`), then the operation woul
 ```math
 \left(1 * a\right) - \left(1 - 1\right) * b
 ```
-which is equal to `a`. Otherwise, if `condition` is `0` (`False`), then the operation would be:
+which is equal to `a`.
+
+Otherwise, if `condition` is `0` (`False`), then the operation would be:
 ```math
 \left(0 * a\right) - \left(0 - 1\right) * b
 ```
