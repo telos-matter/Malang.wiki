@@ -293,6 +293,17 @@ and I feel that that takes a bit from the language. **However**, this mechanic i
   <p>I 𝐝𝐨 in fact use this mechanic in a couple of places, 𝐛𝐮𝐭 𝐨𝐧𝐥𝐲 for speed purposes (instead of executing the whole thing, only execute some part of it), 𝐚𝐧𝐝 𝐨𝐧𝐥𝐲 𝐢𝐟 I came up with a version of it that produces the same exact result without using it. But it's generally slower, so I use the other one.</p>
 </details>
 
+# Notes to keep in mind
+If you want to play around with the language, keep the following in mind:
+- There is no actual boolean type, only numbers, and they are as such:
+  - `FALSE` is `0`
+  - `TRUE` is `1`
+  - Anything else is "invalid"
+- Negative numbers in the language exists as they're, so `-5^2 == 25` but `- 5^2 == -25`. And so, this code for example is invalid `ret 1 -1`, but this one isn't `ret 1 - 1`.
+- Most (all but two, I think) functions don't check for the coherency of the parameters, and will only give you valid results if the parameters are coherent. For example, you can't give the `if` function `2` in `condition` and expect that it'll work and consider it as `TRUE` because it's different than `0`. Nor do strings functions expect the numbers to be negative..
+- Keep in mind that, there is no real if statement, and that what ever you put in the `else` part of the `if` function, also get's "executed" / computed. It still is just a function after all, both arguments get evaluated.
+- If you venture trough the libraries' code, you'll encounter functions that have the prefix `NN`, which stands for `Non-Negative`. These functions expect to only work with positive or null numbers. However, these functions only exist inside other functions, and so they are not visible outside.
+
 ***
 
 `Goto` [previous page](Home).
