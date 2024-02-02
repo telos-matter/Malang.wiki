@@ -6,7 +6,7 @@ That is; any program that you write in the language, becomes a mathematical oper
 
 Wild stuff, huh?
 
-Further more, that operation will only be composed of / contain basic algebraic operations<sup>*</sup>, which are: `+` addition, `-` subtraction, `*` multiplication, `/` division, `^` exponentiation, and `//` euclidean division, a.k.a. integer division.
+Furthermore, that operation will only be composed of / contain basic algebraic operations<sup>*</sup>, which are: `+` addition, `-` subtraction, `*` multiplication, `/` division, `^` exponentiation, and `//` euclidean division, a.k.a. integer division.
 
 <details>
   <summary>*</summary>
