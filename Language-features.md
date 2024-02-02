@@ -49,7 +49,7 @@ Small example:
 ```malang
 res = 5 # I assign the value 5 to the already existing res variable of the main scope
 
-res = { # A then re-assign the result of this scope to it.
+res = { # I then re-assign the result of this scope to it.
 
     # some code ...
 
