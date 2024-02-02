@@ -116,7 +116,7 @@ def function_with_1_param (param) {
     # some code ...
 }
 
-@and_this_is_the_binary_alias
+@and_this_is_a_binary_alias
 def function_with_2_params (param_1, param_2) {
     # some code ...
 }
