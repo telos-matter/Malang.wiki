@@ -187,10 +187,101 @@ You can define strings using `"`, like so:
 str = "This is a \"string\". lol"
 ```
 
+# Keyword: include
+The `include` keyword allows you to include other files inside your main file. However, it is just a glorified copy and paste! When you include a file, it is as if you took that file and pasted it right where you included it. This means that there is no file scope or something.
+
+The syntax to include is like so:
+```malang
+include file_1, file_2.mlg, file_3 # The file extension is automatically added if the file was not found
+```
+
+When trying to include a file, the [runner](TODO link to runner.py) tries to locate that file, first relative to where the main file is, if it failed, it looks for it in the [lib dir](TODO link to dir).
+
+The file extension is `.mlg` but it's not required that you add it when including a file, as that it will try to look for both; the file you provided, and a version of it that has `.mlg` at the end if it doesn't have it.
+
+Also, the same file is only included once.
+
 # For loops
+And finally, for loops, but not just any for loops, only deterministic finite for loops. You specify the starting index (included obviously), end index (also included), the step, and the variable that will hold the iteration step.
 
+```malang
+for (i: 1: 10: 1) {
+    # any code..
+    # This loop will go from i == 1, all the way to i == 10, with a step of 1.
+}
+```
 
-# Include
+If you only want to iterate for a certain amount of times you can just specify the end index as such:
+```malang
+for (100) {
+    # something a 100 times
+}
+```
+and the starting index as well as the step will default to 1.
+
+You can also only specify the end index and the variable like so:
+```malang
+for (i: 10) {
+    res = res + i
+}
+```
+
+Or only the starting index, the end index and the variable, and then the step will default to 1:
+
+```malang
+# The above example is the same as
+for (i: 1: 10) {
+    res = res + i
+}
+```
+
+Lastly, if the step is negative, the iteration order is flipped, and it starts from the end index and keeps decrementing all the way to the starting index.
+
+Know that these for loops don't create scopes, or don't repeatedly "execute code" they just get unwrapped and duplicated how many ever times the indexes specify. And so, for example this:
+```malang
+for (i: 3) {
+    res = res + i
+}
+```
+will get unwrapped to become exactly this:
+```malang
+i = 1
+res = res + i
+i = 2
+res = res + i
+i = 3
+res = res + i
+```
+
+## Important detail about for loops
+Allowing just for constant for loops (ones that don't use variables in their indexes) isn't as practical and very limiting, and so for loops allow the use of variables as indexes. However that introduces a foreign mechanic to the language, which is that whether something happens or not, is determined by the _compiler_, and not just the math.
+
+This allows for the existence of real practical `if` statements. For example:
+```malang
+include std
+
+condition = FALSE
+
+# if
+for (_: $! condition: 0) {
+    # If the condition is TRUE, this will get unwrapped once
+    ret 10
+}
+
+# else
+for (_: condition: 0) {
+    # If the condition is FALSE, this will also get unwrapped once
+    ret 20
+}
+
+# The program will return 20
+```
+and I feel that that takes a bit from the language. **However**, this mechanic is never taken advantage of in any of the libraries, and only the _normal_ use of for loops ever takes place <sup>*</sup>.
+
+<details>
+  <summary>*</summary>
+  <p>I 𝐝𝐨 in fact use this mechanic in a couple of places, 𝐛𝐮𝐭 𝐨𝐧𝐥𝐲 for speed purposes (instead of executing the whole thing, only execute some part of it), 𝐚𝐧𝐝 𝐨𝐧𝐥𝐲 𝐢𝐟 I came up with a version of it that produces the same exact result without using it. But it's generally slower, so I use the other one.</p>
+</details>
 
 ***
 
