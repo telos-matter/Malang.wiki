@@ -224,7 +224,7 @@ to see all the possible features, and so I will not go into details here, but to
 $ python3 malang.py name_of_file_to_run
 ```
 
-Some examples are available [here] (https://github.com/telos-matter/Malang/tree/version-3-pre-release/examples), and you can run them like so:
+Some examples are available [here](https://github.com/telos-matter/Malang/tree/version-3-pre-release/examples), and you can run them like so:
 ```console
 $ python3 malang.py -i examples/fizzBuzz 15
 ```
