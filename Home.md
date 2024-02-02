@@ -205,12 +205,12 @@ is just that, `-` subtraction. And what is getting subtracted is `foo` from `bar
 
 And that's how the language works, the state of whatever is returned at the end is the **single** mathematical operation that encompasses within it the whole program.
 
-And since the "machine code" of Malang only consists of mathematical operations, here is the [file](TODO link to core.py) that contains the mathematical operations as [op_codes](https://en.wikipedia.org/wiki/Opcode) if you want to check it out, the language alone is very basic and simple, and doesn't provide much on its own. It is the [libraries](Libraries) that come with it, which are, of course, also written in Malang, that make it more interesting. These libraries contain functions like the ones we saw (logical operators, checking if a number is zero, and many others..) that the user can include in their code to be able to actually do something interesting .
+And since the "machine code" of Malang only consists of mathematical operations, here is the [file](https://github.com/telos-matter/Malang/blob/version-3-pre-release/core.py) that contains the mathematical operations as [op_codes](https://en.wikipedia.org/wiki/Opcode) if you want to check it out, the language alone is very basic and simple, and doesn't provide much on its own. It is the [libraries](Libraries) that come with it, which are, of course, also written in Malang, that make it more interesting. These libraries contain functions like the ones we saw (logical operators, checking if a number is zero, and many others..) that the user can include in their code to be able to actually do something interesting .
 
-PS: There is even a [string library](Libraries#the-string-library-str).
+PS: there is even a [string library](Libraries#the-string-library-str).
 
 # How to to run some files?
-The [malang.py](TODO link to malang.py) file takes care of everything.
+The [malang.py](https://github.com/telos-matter/Malang/blob/version-3-pre-release/malang.py) file takes care of everything.
 
 You can do:
 ```console
@@ -222,7 +222,7 @@ to see all the possible features, and so I will not go into details here, but to
 $ python3 malang.py name_of_file_to_run
 ```
 
-Some examples are available [here] (TODO link to example dir), and you can run them like so:
+Some examples are available [here] (https://github.com/telos-matter/Malang/tree/version-3-pre-release/examples), and you can run them like so:
 ```console
 $ python3 malang.py -i examples/fizzBuzz 15
 ```
