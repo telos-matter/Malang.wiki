@@ -209,6 +209,19 @@ And since the "machine code" of Malang only consists of mathematical operations,
 
 PS: There is even a [string library](Libraries#the-string-library-str).
 
+# How to to run some files?
+The [malang.py](TODO link to malang.py) file takes care of everything.
+
+You can do:
+```console
+$ python3 malang.py -h
+```
+to see all the possible features, and so I will not go into details here, but to run a file you could do:
+
+```console
+$ python3 malang.py name_of_file_to_run
+```
+
 ***
 
 `Goto` [next page](Language-features).
