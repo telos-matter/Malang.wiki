@@ -174,7 +174,7 @@ One last _teeny tiny, very small, not important, negligible, not useful detail_ 
 
 > But why not, tho?
 
-I talk about that [here](https://github.com/telos-matter/Malang?tab=readme-ov-file#why). But basically, I want it to be numbers and operations that do everything and not the _compiler_.
+I talk about that [here](https://github.com/telos-matter/Malang?tab=readme-ov-file#why). But basically, I want it to be so that numbers and operations do everything and not the _compiler_.
 
 # Chars
 > Thought you said only numbers?
