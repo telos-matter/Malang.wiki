@@ -44,7 +44,7 @@ Yes, but what are Strings but a series of small numbers (chars or bytes)? We onl
 
 That is achieved by shifting the number that holds the string by `8` bits, or `2^8`, or `256` to the left, for each new char that we want to add, and then adding the new [ASCII](https://en.wikipedia.org/wiki/ASCII) char's value.
 
-And that is basically how Strings exist in the language. I went into more detail about that in the library file it self, you can read more about it [there](TODO link to file).
+And that is basically how Strings exist in the language. I went into greater detail about that in the library file it self, you can read more about it [there](TODO link to file).
 
 > But this also means that the output is still just a Number?
 
