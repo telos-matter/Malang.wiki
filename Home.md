@@ -176,7 +176,7 @@ ret foo
 ```
 The syntax, as you will see as we see more examples, is quite simple and is a bit similar to Python's syntax.
 
-If we _compile_ that bit of code, the operation that we would get is:
+If we _compile_ that bit of code, the operation that we would get, which would then be evaluated, is:
 ```math
 4 + 5
 ```
